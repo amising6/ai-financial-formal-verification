@@ -1,0 +1,5 @@
+Python 3.14.4
+antt 0.0.0 (build src-84206f3683e9863fa6b36ad2603925dcde76001f6a97e32112480b8f396e57ec.bid-12795bdad7dd5493530a3680babb5c58aec63e0c)
+codex-cli 0.179.0
+x86_64
+6.18.33.2-microsoft-standard-WSL2

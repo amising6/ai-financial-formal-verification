@@ -1,0 +1,60 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌<◌, ◌≤◌
+from native.Bool use leb
+from std.Bool use Bool, cond, false, true
+from std.Path use ◌≡◌
+
+pub record Result : Type 0 where
+  pub success : Bool
+  pub sender : ℕ
+  pub receiver : ℕ
+  pub fees : ℕ
+
+-- All balances, the amount and the fee are in cents.
+pub transfer : (s r f amount fee : ℕ) → Result
+transfer s r f amount fee =
+  let cost = amount + fee in
+  let ok = leb cost s in
+  record {
+    success = ok;
+    sender = cond ok (s - cost) s;
+    receiver = cond ok (r + amount) r;
+    fees = cond ok (f + fee) f
+  }
+
+pub conserved : (s r f a b : ℕ) →
+  (transfer s r f a b).sender + (transfer s r f a b).receiver + (transfer s r f a b).fees ≡ s + r + f
+unfolding transfer
+conserved s r f a b = grind
+
+pub exact_debit : (s r f a b : ℕ) → (transfer s r f a b).success ≡ true →
+  (transfer s r f a b).sender + (a + b) ≡ s
+unfolding transfer
+exact_debit s r f a b h = grind
+
+pub exact_credit : (s r f a b : ℕ) → (transfer s r f a b).success ≡ true →
+  (transfer s r f a b).receiver ≡ r + a
+unfolding transfer
+exact_credit s r f a b h = grind
+
+pub exact_fee : (s r f a b : ℕ) → (transfer s r f a b).success ≡ true →
+  (transfer s r f a b).fees ≡ f + b
+unfolding transfer
+exact_fee s r f a b h = grind
+
+pub insufficient : (s r f a b : ℕ) → s < a + b →
+  ((transfer s r f a b).success ≡ false) ×
+  ((transfer s r f a b).sender ≡ s) ×
+  ((transfer s r f a b).receiver ≡ r) ×
+  ((transfer s r f a b).fees ≡ f)
+unfolding transfer
+insufficient s r f a b h = grind
+
+pub sender_nonincreasing : (s r f a b : ℕ) → (transfer s r f a b).sender ≤ s
+unfolding transfer
+sender_nonincreasing s r f a b = grind
+
+pub success_iff_sufficient : (s r f a b : ℕ) →
+  ((transfer s r f a b).success ≡ true → a + b ≤ s) ×
+  (a + b ≤ s → (transfer s r f a b).success ≡ true)
+unfolding transfer
+success_iff_sufficient s r f a b = (λ h. grind, λ h. grind)

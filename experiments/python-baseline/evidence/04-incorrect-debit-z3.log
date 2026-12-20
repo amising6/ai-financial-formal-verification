@@ -1,0 +1,12 @@
+Money conservation: sat (0.002199s)
+Counterexample: [receiver = 0, amount = 1, sender = 1]
+Exact debit: sat (0.001389s)
+Counterexample: [amount = 1, receiver = 0, sender = 1]
+Exact credit: unsat (0.000081s)
+Sender safety: sat (0.001573s)
+Counterexample: [amount = 1, receiver = 0, sender = 1]
+
+real	0m0.103s
+user	0m0.075s
+sys	0m0.028s
+Exit status: 1

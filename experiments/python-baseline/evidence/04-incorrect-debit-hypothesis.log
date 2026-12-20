@@ -1,0 +1,50 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________________ test_transfer_invariants ___________________________
+
+    @given(
+>       sender=st.integers(min_value=0),
+                   ^^^
+        receiver=st.integers(min_value=0),
+        data=st.data()
+    )
+
+test_properties.py:7: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+sender = 1, receiver = 0, data = data(...)
+
+    @given(
+        sender=st.integers(min_value=0),
+        receiver=st.integers(min_value=0),
+        data=st.data()
+    )
+    @settings(max_examples=1000, deadline=None)
+    def test_transfer_invariants(sender, receiver, data):
+    
+        amount = data.draw(
+            st.integers(min_value=0, max_value=sender)
+        )
+    
+        new_sender, new_receiver = transfer(
+            sender, receiver, amount
+        )
+    
+>       assert new_sender + new_receiver == sender + receiver
+E       assert (2 + 1) == (1 + 0)
+E       Failing test case: test_transfer_invariants(
+E           sender=1,
+E           receiver=0,
+E           data=data(...),
+E       )
+E       Draw 1: 1
+
+test_properties.py:22: AssertionError
+=========================== short test summary info ============================
+FAILED test_properties.py::test_transfer_invariants - assert (2 + 1) == (1 + 0)
+1 failed in 0.14s
+
+real	0m0.416s
+user	0m0.392s
+sys	0m0.024s
+Exit status: 1

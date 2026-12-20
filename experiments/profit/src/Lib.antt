@@ -1,0 +1,13 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌≤◌
+from std.Path use ◌≡◌
+
+pub calculate_profit : ℕ → ℕ → ℕ
+calculate_profit cost price = price - cost
+
+pub profit_correct :
+  (cost price : ℕ) →
+  cost ≤ price →
+  calculate_profit cost price + cost ≡ price
+
+unfolding calculate_profit
+profit_correct cost price h = omega

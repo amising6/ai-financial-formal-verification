@@ -1,0 +1,19 @@
+Model: GPT-6.3-Astra
+Reasoning effort: Low
+CLI version: 0.179.0
+Input tokens: 10374
+Cached input tokens: 98347
+Output tokens: 1190
+Reported reasoning tokens: 5
+Reported total tokens: 11564
+Required properties: 7
+Properties proven: 7
+Declarations admitted: 9
+Rejected declarations: 0
+Proof holes: 0
+Agent-reported verification attempts: 1
+Agent-reported verification time: 0.43 seconds
+Independent verification time: 0.31 seconds
+Mutation detection: 5/5
+Total agent development time: Not recorded
+Claude Code comparison: Pending

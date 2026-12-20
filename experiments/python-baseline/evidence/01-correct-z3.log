@@ -1,0 +1,9 @@
+Money conservation: unsat (0.000108s)
+Exact debit: unsat (0.000046s)
+Exact credit: unsat (0.000038s)
+Sender safety: unsat (0.001400s)
+
+real	0m0.074s
+user	0m0.050s
+sys	0m0.023s
+Exit status: 0

@@ -1,0 +1,18 @@
+....F                                                                    [100%]
+=================================== FAILURES ===================================
+___________________________ test_insufficient_funds ____________________________
+
+    def test_insufficient_funds():
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+test_bank.py:26: Failed
+=========================== short test summary info ============================
+FAILED test_bank.py::test_insufficient_funds - Failed: DID NOT RAISE ValueError
+1 failed, 4 passed in 0.11s
+
+real	0m0.346s
+user	0m0.297s
+sys	0m0.048s
+Exit status: 1

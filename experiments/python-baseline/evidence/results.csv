@@ -1,0 +1,16 @@
+scenario,tool,exit_status
+01-correct,pytest,0
+01-correct,hypothesis,0
+01-correct,z3,0
+02-double-credit,pytest,1
+02-double-credit,hypothesis,1
+02-double-credit,z3,1
+03-missing-credit,pytest,1
+03-missing-credit,hypothesis,1
+03-missing-credit,z3,1
+04-incorrect-debit,pytest,1
+04-incorrect-debit,hypothesis,1
+04-incorrect-debit,z3,1
+05-missing-precondition,pytest,1
+05-missing-precondition,hypothesis,0
+05-missing-precondition,z3,1

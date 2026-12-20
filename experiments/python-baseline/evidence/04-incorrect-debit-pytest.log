@@ -1,0 +1,36 @@
+FF.F.                                                                    [100%]
+=================================== FAILURES ===================================
+___________________________ test_money_conservation ____________________________
+
+    def test_money_conservation():
+        sender, receiver = transfer(1000, 500, 200)
+>       assert sender + receiver == 1500
+E       assert (1200 + 700) == 1500
+
+test_bank.py:7: AssertionError
+_______________________________ test_exact_debit _______________________________
+
+    def test_exact_debit():
+        sender, receiver = transfer(1000, 500, 200)
+>       assert sender == 800
+E       assert 1200 == 800
+
+test_bank.py:12: AssertionError
+______________________________ test_sender_safety ______________________________
+
+    def test_sender_safety():
+        sender, receiver = transfer(1000, 500, 200)
+>       assert 0 <= sender <= 1000
+E       assert 1200 <= 1000
+
+test_bank.py:22: AssertionError
+=========================== short test summary info ============================
+FAILED test_bank.py::test_money_conservation - assert (1200 + 700) == 1500
+FAILED test_bank.py::test_exact_debit - assert 1200 == 800
+FAILED test_bank.py::test_sender_safety - assert 1200 <= 1000
+3 failed, 2 passed in 0.10s
+
+real	0m0.309s
+user	0m0.264s
+sys	0m0.044s
+Exit status: 1

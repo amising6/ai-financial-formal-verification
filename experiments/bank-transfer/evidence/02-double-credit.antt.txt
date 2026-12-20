@@ -1,0 +1,48 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌≤◌
+from std.Path use ◌≡◌
+
+pub debit : ℕ → ℕ → ℕ
+debit balance amount = balance - amount
+
+pub credit : ℕ → ℕ → ℕ
+credit balance amount = balance + amount + amount
+
+-- BR01: Money conservation
+
+pub money_conservation :
+  (sender receiver amount : ℕ) →
+  amount ≤ sender →
+  debit sender amount + credit receiver amount
+    ≡ sender + receiver
+
+unfolding debit credit
+money_conservation sender receiver amount h = omega
+
+-- BR02: Exact debit
+
+pub exact_debit :
+  (sender amount : ℕ) →
+  amount ≤ sender →
+  debit sender amount + amount ≡ sender
+
+unfolding debit
+exact_debit sender amount h = omega
+
+-- BR03: Exact credit
+
+pub exact_credit :
+  (receiver amount : ℕ) →
+  credit receiver amount ≡ receiver + amount
+
+unfolding credit
+exact_credit receiver amount = omega
+
+-- BR04: Sender balance never increases
+
+pub sender_balance_safe :
+  (sender amount : ℕ) →
+  amount ≤ sender →
+  debit sender amount ≤ sender
+
+unfolding debit
+sender_balance_safe sender amount h = omega

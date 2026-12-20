@@ -1,0 +1,8 @@
+src/Lib.antt:19:47: TacticRefused: in `money_conservation`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `sender` = 1, `amount` = 1, `debit sender amount` = 0, `receiver` = 0. It read 1 hypothesis about numbers, and split 1 time(s), of which this is one case. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors
+src/Lib.antt:38:32: TacticRefused: in `exact_credit`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `receiver` = 0, `amount` = 1. It read 0 hypotheses about numbers. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors
+src/Lib.antt: 4 declaration(s) admitted, 2 rejected, 0 with holes
+antt-project.json: library `bank`: 1 module(s) (1 with errors), 4 declaration(s) admitted, 2 not, with 1 module(s) of its dependencies (1 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 4 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 4 declaration(s) admitted, 2 not, in 0.11 s
+Exit status: 1

@@ -1,0 +1,11 @@
+src/Lib.antt:27:23: NoProofFound: in `conserved`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it asks for `(transfer s r f a b).sender + (transfer s r f a b).receiver + (transfer s r f a b).fees ≡ s + r + f`, at `(transfer s r f a b).receiver`
+  = `1`, `(transfer s r f a b).sender` = `0`, `(transfer s r f a b).fees` = `0`, `a` = `1`, `compare (a + b) s` = `gt`, `leb (a + b) s` = `false`, `s` = `0`, `r` = `0`, `f` = `0`, `b` = `0`, `s - (a + b)` = `0`
+  (to paste this, add: from Prim.Native.Nat use compare, gt)
+src/Lib.antt:50:28: NoProofFound: in `insufficient`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it asks for `(transfer s r f a b).receiver ≡ r`, at `(transfer s r f a b).receiver` = `1`, `a` = `1`, `compare (a + b) s` = `gt`, `(transfer s r f a b).success` = `false`, `s` = `0`, `r` = `0`, `b` = `0`
+  (to paste this, add: from Prim.Native.Nat use compare, gt)
+src/Lib.antt: 7 declaration(s) admitted, 2 rejected, 0 with holes
+antt-project.json: library `bank`: 1 module(s) (1 with errors), 7 declaration(s) admitted, 2 not, with 10 module(s) of its dependencies (10 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 21 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 7 declaration(s) admitted, 2 not, in 0.32 s
+Exit status: 1
